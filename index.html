@@ -487,7 +487,7 @@ const TECH_DESC={
 
 const ITEMS=[
 {
- id:"n01",d:"2026-11-29",sev:"crit",cat:"patch",kev:1,wild:1,
+ id:"n01",d:"2026-11-30",sev:"crit",cat:"patch",kev:1,wild:1,
  title:"CISA KEV +3: Drupal Core CVE-2026-136716 and GeoServer CVE-2026-120705 / CVE-2026-129243 — due Nov 30",
  src:"CISA",
  url:"https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
@@ -496,7 +496,7 @@ const ITEMS=[
  act:["Drupal site operators", "GeoServer deployments"],
  ctl:["M1051 Update Software \u2014 patch Drupal Core and GeoServer before the Nov 30 KEV deadline", "M1016 Vulnerability Scanning \u2014 locate the 31,500+ exposed Drupal instances", "M1037 Filter Network Traffic \u2014 restrict access to GeoServer WFS endpoints"]},
 {
- id:"n02",d:"2026-11-29",sev:"high",cat:"vuln",kev:1,wild:1,
+ id:"n02",d:"2026-11-30",sev:"high",cat:"vuln",kev:1,wild:1,
  title:"GeoServer 5-CVE RCE chain exploited in wild via JDBC deserialization",
  src:"The Hacker News",
  url:"https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html",
@@ -505,7 +505,7 @@ const ITEMS=[
  act:["GeoServer deployments"],
  ctl:["M1051 Update Software \u2014 patch to GeoServer 3.0.2/2.28.6/2.27.7", "M1016 Vulnerability Scanning \u2014 inventory exposed GeoServer instances", "M1037 Filter Network Traffic \u2014 block unauthenticated WFS reachability"]},
 {
- id:"n03",d:"2026-11-29",sev:"high",cat:"vuln",kev:0,wild:1,
+ id:"n03",d:"2026-11-30",sev:"high",cat:"vuln",kev:0,wild:1,
  title:"Q-Dir and DesktopOK Windows installers trojanized to push Python RAT",
  src:"BleepingComputer",
  url:"https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
@@ -514,7 +514,7 @@ const ITEMS=[
  act:["Q-Dir users", "DesktopOK users", "SoftwareOK"],
  ctl:["M1045 Code Signing \u2014 re-verify installer signatures and publisher chain", "M1033 Limit Software Installation \u2014 block execution of unapproved utilities", "M1040 Behavior Prevention on Endpoint \u2014 detect AV/EDR enumeration and Python RAT activity"]},
 {
- id:"n04",d:"2026-11-29",sev:"high",cat:"vuln",kev:0,wild:1,
+ id:"n04",d:"2026-11-30",sev:"high",cat:"vuln",kev:0,wild:1,
  title:"Palo Alto Fragnesia (CVE-2026-46300) chained with PHP2Shell against PAN-OS",
  src:"BleepingComputer",
  url:"https://www.bleepingcomputer.com/news/security/palo-alto-networks-warns-of-fragnesia-flaw-exploited-in-pan-os-attacks/",
@@ -523,7 +523,7 @@ const ITEMS=[
  act:["Palo Alto PAN-OS deployments"],
  ctl:["M1051 Update Software \u2014 apply fixes across supported PAN-OS branches", "M1035 Limit Access to Resource Over Network \u2014 restrict mgmt access to trusted IPs", "M1016 Vulnerability Scanning \u2014 confirm no exposed management interfaces"]},
 {
- id:"n05",d:"2026-11-29",sev:"high",cat:"breach",kev:0,wild:1,
+ id:"n05",d:"2026-11-30",sev:"high",cat:"breach",kev:0,wild:1,
  title:"US Air Force Cloud One breached — PII exposed via exploited software flaw",
  src:"Reuters",
  url:"https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/",
@@ -532,7 +532,7 @@ const ITEMS=[
  act:["US Air Force Cloud One", "US DoD"],
  ctl:["M1016 Vulnerability Scanning \u2014 audit Cloud One attack surface and flaw", "M1030 Network Segmentation \u2014 isolate affected cloud tenancies during investigation", "M1041 Encrypt Sensitive Information \u2014 protect exposed PII at rest"]},
 {
- id:"n06",d:"2026-11-29",sev:"high",cat:"breach",kev:0,wild:0,
+ id:"n06",d:"2026-11-30",sev:"high",cat:"breach",kev:0,wild:0,
  title:"UK DWP cyber incident keeps benefits and pensions offline for 8.4M claimants",
  src:"BBC",
  url:"https://www.bbc.com/news/live/c6rrg94lgjrjt",
@@ -541,7 +541,7 @@ const ITEMS=[
  act:["UK Department for Work and Pensions"],
  ctl:["M1030 Network Segmentation \u2014 isolate public-facing portals from internal systems", "M1031 Network Intrusion Prevention \u2014 detect further malicious activity", "M1047 Audit \u2014 review transaction logs for signs of benefit-fraud manipulation"]},
 {
- id:"n07",d:"2026-11-29",sev:"high",cat:"breach",kev:0,wild:1,
+ id:"n07",d:"2026-11-30",sev:"high",cat:"breach",kev:0,wild:1,
  title:"US Treasury FinCEN systems compromised — services offline",
  src:"Federal News Network",
  url:"https://federalnewsnetwork.com/cybersecurity/2026/11/treasury-fincen-systems-latest-to-be-hit-by-cyber-incident/",
@@ -550,7 +550,7 @@ const ITEMS=[
  act:["US Treasury FinCEN"],
  ctl:["M1026 Privileged Account Management \u2014 constrain administrative access to financial-crime data", "M1032 Multi-factor Authentication \u2014 enforce phishing-resistant MFA on FinCEN accounts", "M1047 Audit \u2014 trace the path of the unauthorized access"]},
 {
- id:"n08",d:"2026-11-29",sev:"high",cat:"breach",kev:0,wild:1,
+ id:"n08",d:"2026-11-30",sev:"high",cat:"breach",kev:0,wild:1,
  title:"1Password customer data exfiltrated via hijacked employee GitHub account",
  src:"1Password",
  url:"https://1password.com/blog/update-on-nov-2026-security-incident",
@@ -559,7 +559,7 @@ const ITEMS=[
  act:["1Password", "1Password customers"],
  ctl:["M1032 Multi-factor Authentication \u2014 mandate phishing-resistant MFA on developer accounts", "M1026 Privileged Account Management \u2014 scope and rotate compromised CI/CD tokens", "M1047 Audit \u2014 review GitHub access and token usage during the incident window"]},
 {
- id:"n09",d:"2026-11-29",sev:"med",cat:"breach",kev:0,wild:1,
+ id:"n09",d:"2026-11-30",sev:"med",cat:"breach",kev:0,wild:1,
  title:"FIFA systems breached — 12GB claimed via staff impersonation",
  src:"FIFA",
  url:"https://www.bbc.com/news/live/c6rrg94lgjrjt",
@@ -568,7 +568,7 @@ const ITEMS=[
  act:["FIFA", "Handsome Boy Hacking Club"],
  ctl:["M1017 User Training \u2014 reinforce staff verification against impersonation lures", "M1032 Multi-factor Authentication \u2014 harden identity verification on staff accounts", "M1047 Audit \u2014 confirm the scope of the 12GB exfiltration claim"]},
 {
- id:"n10",d:"2026-11-29",sev:"med",cat:"nation",kev:0,wild:0,
+ id:"n10",d:"2026-11-30",sev:"med",cat:"nation",kev:0,wild:0,
  title:"Wave of US government intrusions — CIA OSINT, FBI NCIC and Treasury FinCEN",
  src:"Reuters",
  url:"https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/",
@@ -577,7 +577,7 @@ const ITEMS=[
  act:["CIA", "FBI NCIC", "US Treasury FinCEN"],
  ctl:["M1019 Threat Intelligence Program \u2014 correlate indicators across the federal breach wave", "M1030 Network Segmentation \u2014 contain unclassified and classified networks separately", "M1047 Audit \u2014 log review for AI-assisted intrusion activity"]},
 {
- id:"n11",d:"2026-11-29",sev:"med",cat:"trend",kev:0,wild:0,
+ id:"n11",d:"2026-11-30",sev:"med",cat:"trend",kev:0,wild:0,
  title:"SAP security incident — stolen tokens raise supply-chain concerns",
  src:"SAP",
  url:"https://www.reuters.com/world/hackers-breach-us-air-force-flagship-cloud-one-computing-platform-2026-11-27/",
@@ -586,7 +586,7 @@ const ITEMS=[
  act:["SAP", "SAP downstream customers"],
  ctl:["M1032 Multi-factor Authentication \u2014 enforce MFA on SAP token-bearing accounts", "M1026 Privileged Account Management \u2014 rotate compromised application tokens", "M1047 Audit \u2014 assess token misuse across the supply chain"]},
 {
- id:"n12",d:"2026-11-29",sev:"med",cat:"breach",kev:0,wild:0,
+ id:"n12",d:"2026-11-30",sev:"med",cat:"breach",kev:0,wild:0,
  title:"Flight Centre data breach via third-party booking system",
  src:"Flight Centre",
  url:"https://www.bbc.com/news/live/c6rrg94lgjrjt",
@@ -595,7 +595,7 @@ const ITEMS=[
  act:["Flight Centre", "Flight Centre customers"],
  ctl:["M1032 Multi-factor Authentication \u2014 harden third-party access to booking systems", "M1016 Vulnerability Scanning \u2014 audit the third-party booking vendor", "M1047 Audit \u2014 validate the scope of exposed customer records"]},
 {
- id:"n13",d:"2026-11-29",sev:"med",cat:"ransom",kev:0,wild:0,
+ id:"n13",d:"2026-11-30",sev:"med",cat:"ransom",kev:0,wild:0,
  title:"Nvidia / The Gentlemen ransom deadline expires with no published data",
  src:"The Gentlemen (claim, unverified)",
  url:"https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
@@ -970,9 +970,9 @@ function renderBrief(){
   const blTac=(topTac[0]&&TACTIC_BY_ID[topTac[0][0]].n)||"—";
   const blTopT=[topTech.slice(0,3).map(([t])=>`${t}`).join(", ")||"—"];
   const bottomLine=`Down to brass tacks: ${items.length} item(s) in today's scan (${blItems}). ${kevCount} CISA-KEV and ${wildCount} in-the-wild. Activity concentrates most heavily in ${blTac}; the most-mapped techniques are ${blTopT}. Priorities below (patch/rotate/DLP controls) follow that weighting.`;
-  const BRIEF_BL="<p>The day is defined by two compounding themes: a <strong>critical KEV cycle</strong> (Drupal and GeoServer, due Nov 30) and a <strong>widening US federal breach wave</strong> now spanning the Air Force, CIA, FBI and Treasury. <strong>Priorities:</strong></p>\n<ol>\n<li>Patch CISA KEV-listed Drupal and GeoServer before the Nov 30 deadline (n01, n02).</li>\n<li>Re-verify and rebuild compromised SoftwareOK installers — treat as full compromise (n03).</li>\n<li>Harden and audit every segment of the US government intrusion wave (n05, n07, n10).</li>\n</ol>";   // authored bottom-line-up-front, injected daily by tools/briefify.py
-  const BRIEF_DATE="2026-11-29";    // as-at date, refreshed daily by tools/briefify.py
-  const BRIEF_HTML="<p>News scan: 2026-11-29 05:00 AEDT</p>\n<h3>1. KEV and exploited vulnerabilities</h3>\n<p>CISA added three actively-exploited CVEs — Drupal Core (CVE-2026-136716) plus two GeoServer flaws (n01) — with a Nov 30 deadline, and watchTowr confirmed the GeoServer chain (n02) is being hit for unauthenticated RCE via JDBC deserialization. Palo Alto's Fragnesia flaw (n04) is being chained with PHP2Shell against exposed PAN-OS management interfaces. M1051 update software is the immediate lever, backed by M1016 vulnerability scanning and M1037 network filtering.</p>\n<h3>2. Supply chain and signed-installer risk</h3>\n<p>SoftwareOK's Q-Dir and DesktopOK installers were trojanized and signed with the real developer certificate (n03), delivering a Python RAT that enumerates AV/EDR. SAP's stolen tokens (n11) extend the supply-chain worry. M1045 code signing verification, M1033 install limiting and M1040 endpoint behavior prevention are the shared defenses.</p>\n<h3>3. The widening US government breach wave</h3>\n<p>The Air Force Cloud One breach (n05) exposes PII to attackers, joined by FinCEN (n07) and the broader CIA/FBI/FinCEN wave (n10) where attribution remains unclear. Separately, 1Password (n08) lost customer metadata and CI/CD tokens via a hijacked GitHub account. M1030 network segmentation, M1032 multi-factor authentication and M1047 audit are the immediate controls.</p>\n<h3>4. Priority order</h3>\n<ol>\n<li>M1051 Update Software — patch KEV and in-the-wild flaws now (n01, n02, n04).</li>\n<li>M1032 Multi-factor Authentication — phishing-resistant MFA on developer and government accounts (n08, n11, n07).</li>\n<li>M1045 Code Signing — re-verify trojanized installer signatures (n03).</li>\n<li>M1030 Network Segmentation — contain the federal breach wave and PAN-OS mgmt exposure (n05, n10, n04).</li>\n<li>M1047 Audit — establish scope and attribution across breaches and token thefts (n08, n12, n07).</li>\n</ol>";   // narrative prose, injected daily by tools/briefify.py
+  const BRIEF_BL="<p>Today is a <strong>patch-or-breach day</strong>: a CISA KEV deadline lands on Nov 30 while a <strong>widening US federal breach wave</strong> — Air Force, CIA, FBI and Treasury — continues to expand unchecked.</p>\n<p><strong>Priorities:</strong></p>\n<ol>\n<li>Patch KEV-listed Drupal Core and GeoServer now — the Nov 30 due date is today (n01, n02).</li>\n<li>Treat any recent Q-Dir/DesktopOK install as a full compromise and isolate affected endpoints (n03).</li>\n<li>Lock down internet-facing management interfaces (PAN-OS) and federal network segments (n04, n05, n07, n10).</li>\n</ol>";   // authored bottom-line-up-front, injected daily by tools/briefify.py
+  const BRIEF_DATE="2026-11-30";    // as-at date, refreshed daily by tools/briefify.py
+  const BRIEF_HTML="<p>News scan: 2026-11-30 05:00 AEDT</p>\n<h3>1. KEV deadline and exploited vulnerabilities</h3>\n<p>CISA KEV additions for Drupal Core (CVE-2026-136716) and GeoServer (CVE-2026-120705, CVE-2026-129243) hit their remediation deadline today (n01), and watchTowr has confirmed active chaining of the GeoServer flaws for unauthenticated RCE via JDBC deserialization (n02). Palo Alto's Fragnesia flaw is being paired with PHP2Shell against exposed PAN-OS management interfaces (n04). M1051 update software, backed by M1016 vulnerability scanning and M1037 network filtering, is the immediate lever.</p>\n<h3>2. Supply chain and signed-installer risk</h3>\n<p>SoftwareOK's Q-Dir and DesktopOK installers were trojanized and signed with the legitimate developer certificate (n03), delivering a Python RAT that enumerates AV/EDR defenses. SAP's stolen tokens (n11) extend the supply-chain worry to downstream customers. M1045 code signing verification, M1033 install limiting, and M1040 endpoint behavior prevention are the shared defenses.</p>\n<h3>3. The widening US government breach wave</h3>\n<p>The Air Force Cloud One breach (n05) exposes PII and operational tracking data, joined by FinCEN (n07) and the broader CIA/FBI/FinCEN wave (n10) where attribution is still unclear. 1Password (n08) separately lost customer metadata and CI/CD tokens through a hijacked GitHub account. M1030 network segmentation, M1032 multi-factor authentication, and M1047 audit are the immediate controls.</p>\n<h3>4. Priority order</h3>\n<ol>\n<li>M1051 Update Software — patch KEV and in-the-wild flaws before the Nov 30 deadline (n01, n02, n04).</li>\n<li>M1032 Multi-factor Authentication — phishing-resistant MFA on developer and government accounts (n08, n11, n07).</li>\n<li>M1045 Code Signing — re-verify trojanized installer signatures (n03).</li>\n<li>M1030 Network Segmentation — contain the federal breach wave and PAN-OS management exposure (n05, n10, n04).</li>\n<li>M1047 Audit — establish scope and attribution across breaches and token thefts (n08, n12, n07).</li>\n</ol>";   // narrative prose, injected daily by tools/briefify.py
   document.getElementById("briefBody").innerHTML=`
   <div class="dsec" style="border:1px solid var(--line2);border-left:3px solid var(--acc);padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,rgba(34,211,238,.05),transparent)">
     <h4 style="margin:0 0 6px;letter-spacing:.04em">Bottom line</h4>
