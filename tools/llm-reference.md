@@ -4,7 +4,7 @@
 crit, high, med
 
 ## Category enum (`cat`)
-breach, ics, nation, patch, ransom, trend, vuln
+breach, nation, patch, trend, vuln
 
 ## Tactics
 - `TA0043` Reconnaissance
