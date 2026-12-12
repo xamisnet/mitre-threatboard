@@ -487,59 +487,95 @@ const TECH_DESC={
 
 const ITEMS=[
 {
- id:"n01",d:"2026-12-12",sev:"crit",cat:"vuln",kev:1,wild:1,
- title:"NemesIIS (CVE-2026-142748): pre-auth RCE in IIS/ASP.NET under mass attack",
- src:"CISA",
- url:"https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerability-impacting-aspnet-and-net-framework-requires-immediate-patching",
- tch:["T1190", "T1505.003", "T1059", "T1606"],
- sum:"Unauthenticated RCE (CVSS 9.8) in ASP.NET/.NET Framework via a single HTTP request, exploited since Dec 9 to drop webshells, Cobalt Strike and cryptominers. Patch now, then rotate machineKey values that survive patching via forged ViewState.",
- act:["Microsoft IIS/ASP.NET servers", "Exchange/SharePoint/RD Web Access portals"],
- ctl:["M1051 Update Software \u2014 apply the Dec 8 .NET Framework update and restart IIS", "M1043 Credential Access Protection \u2014 rotate ASP.NET machineKey values", "M1047 Audit \u2014 hunt App_Web_*.vb, vbc.exe and the X-NemesIIS header"]},
+ id:"n01",d:"2026-12-13",sev:"crit",cat:"vuln",kev:1,wild:1,
+ title:"NemesIIS (CVE-2026-142748): pre-auth RCE in IIS/ASP.NET exploited within a day",
+ src:"SLC Security",
+ url:"https://www.slcyber.io/research/nemesiis-writeup",
+ tch:["T1190", "T1505.003", "T1059", "T1552.001"],
+ sum:"Unauthenticated RCE (CVSS 9.8) in classic ASP.NET on IIS via a 3-logic-bug chain, exploited within a day with 1,500+ servers hit and attackers stealing machine keys that outlast the patch. Affects Windows Server 2012-2025; ASP.NET Core is not affected.",
+ act:["Windows Server 2012-2025 IIS with classic ASP.NET", "Microsoft .NET Framework consumers"],
+ ctl:["M1051 Update Software \u2014 install the Dec 8 patch and restart IIS", "M1043 Credential Access Protection \u2014 rotate machine keys after patching", "M1047 Audit \u2014 hunt webshells and forged-ViewState abuse"]},
 {
- id:"n02",d:"2026-12-12",sev:"crit",cat:"patch",kev:1,wild:1,
- title:"Patched zero-days: Azure API Management EoP and Exchange Server spoofing (KEV)",
- src:"NHS Digital",
- url:"https://digital.nhs.uk/cyber-alerts/2026/cc-4912",
- tch:["T1190", "T1068", "T1203", "T1566"],
- sum:"Two December Patch Tuesday zero-days with confirmed exploitation: Azure API Management EoP (9.8) and Exchange spoofing (9.3) that runs script when an email is opened in Outlook on the web. Apply Dec 8 updates and review internet exposure.",
- act:["Microsoft Azure API Management", "Exchange Server on-premises", "Outlook on the web users"],
- ctl:["M1051 Update Software \u2014 apply Dec 8 Exchange/Azure updates", "M1035 Limit Access to Resource Over Network \u2014 review Exchange internet exposure", "M1047 Audit \u2014 confirm patch deployment"]},
-{
- id:"n03",d:"2026-12-12",sev:"high",cat:"vuln",kev:1,wild:1,
- title:"CVE-2026-105519: IIS access-restriction bypass actively exploited",
+ id:"n02",d:"2026-12-13",sev:"high",cat:"vuln",kev:1,wild:1,
+ title:"CVE-2026-105519: second out-of-band IIS path-equivalence RCE actively exploited",
  src:"Microsoft",
  url:"https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
  tch:["T1190", "T1078", "T1059"],
- sum:"Out-of-band IIS patch for an auth/access-restriction bypass (CVSS 8.1) that lets unauthenticated attackers reach code execution; CISA KEV added Dec 10 and actively exploited. Apply the Dec 10 update immediately.",
- act:["Windows Server 2022 IIS", "Windows 11 24H2/25H2/26H2"],
+ sum:"Microsoft's second emergency IIS update in days: unauthenticated RCE (CVSS 8.1) via improper path-equivalence resolution, released out-of-band Dec 10 and actively exploited. Apply the update immediately.",
+ act:["Windows Server IIS deployments"],
  ctl:["M1051 Update Software \u2014 apply the Dec 10 out-of-band update", "M1031 Network Intrusion Prevention \u2014 block exploitation attempts", "M1047 Audit \u2014 confirm IIS is patched and restarted"]},
 {
- id:"n04",d:"2026-12-12",sev:"high",cat:"ransom",kev:0,wild:1,
- title:"NemesIIS chained to Mallox ransomware, cryptomining and lateral movement",
- src:"Bitdefender",
- url:"https://www.bitdefender.com/en-us/blog/businessinsights/technical-advisory-nemesiis-rce-in-iis-and-aspnet-framework-cve-2026-142748",
- tch:["T1486", "T1105", "T1068", "T1021"],
- sum:"Telemetry shows Cobalt Strike beacons plus same-day Mallox ransomware and cryptomining on NemesIIS victims, reaching SYSTEM and moving laterally from IIS to internal SQL Server.",
- act:["Mallox/Cobalt Strike operators", "cryptomining operators", "exposed IIS servers"],
- ctl:["M1053 Data Backup \u2014 verify offline recovery for ransomware", "M1030 Network Segmentation \u2014 contain IIS-to-SQL lateral movement", "M1047 Audit \u2014 hunt beacons and miner artifacts"]},
+ id:"n03",d:"2026-12-13",sev:"high",cat:"vuln",kev:0,wild:1,
+ title:"Exchange OWA zero-day CVE-2026-145693 (CVSS 9.3) spoofing/run-as-victim exploited",
+ src:"Help Net Security",
+ url:"https://www.helpnetsecurity.com/2026/12/07/exchange-server-zero-day-cve-2026-145693-exploited/",
+ tch:["T1203", "T1550", "T1566", "T1059"],
+ sum:"Unauthenticated XSS runs JavaScript in the victim's Outlook Web Access session when a crafted email is viewed, letting attackers read and send mail as them. Actively exploited with no permanent patch yet; mitigate via the Exchange Emergency Mitigation Service (E2016/E2019 out of support, Exchange Online unaffected).",
+ act:["Exchange Server 2016/2019 on-premises", "Exchange Online users"],
+ ctl:["M1051 Update Software \u2014 apply the Exchange Emergency Mitigation Service mitigation", "M1035 Limit Access to Resource Over Network \u2014 restrict OWA internet exposure", "M1017 User Training \u2014 warn users about crafted email messages"]},
 {
- id:"n05",d:"2026-12-12",sev:"med",cat:"vuln",kev:0,wild:1,
- title:"FortiClient EMS zero-day CVE-2026-35616 (auth-bypass RCE) reported exploited",
- src:"Dark Reading",
- url:"https://www.darkreading.com/vulnerabilities-threats/fortinet-emergency-patch-forticlient-zero-day",
+ id:"n04",d:"2026-12-13",sev:"high",cat:"vuln",kev:1,wild:1,
+ title:"Vite dev-server RCE CVE-2026-140097 added to CISA KEV (Dec 11)",
+ src:"CISA",
+ url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+ tch:["T1190", "T1203", "T1059"],
+ sum:"Remote code execution in the Vite dev server (improper output encoding/escaping) affecting Vite 4.0.0+, newly added to CISA KEV Dec 11 on active-exploitation evidence. Update Vite and do not expose the dev server to untrusted networks.",
+ act:["Vite 4.0.0+ consumers", "exposed development servers"],
+ ctl:["M1051 Update Software \u2014 update Vite to a patched release", "M1035 Limit Access to Resource Over Network \u2014 keep dev servers off untrusted networks", "M1016 Vulnerability Scanning \u2014 locate exposed Vite dev servers"]},
+{
+ id:"n05",d:"2026-12-13",sev:"high",cat:"vuln",kev:1,wild:1,
+ title:"Palo Alto PAN-OS SAML flaw CVE-2026-0342 exploited (KEV Dec 10)",
+ src:"The Hacker News",
+ url:"https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html",
+ tch:["T1606.002", "T1550", "T1190"],
+ sum:"Exploited flaw in PAN-OS SAML authentication (improper cryptographic-signature verification) that can disrupt or compromise affected firewalls; KEV-listed Dec 10. Patch PAN-OS and check SAML-authenticated firewalls.",
+ act:["Palo Alto PAN-OS SAML-authenticated firewalls"],
+ ctl:["M1051 Update Software \u2014 patch PAN-OS to a fixed release", "M1032 Multi-factor Authentication \u2014 harden SAML assertion verification", "M1047 Audit \u2014 review SAML-authenticated firewall exposure"]},
+{
+ id:"n06",d:"2026-12-13",sev:"high",cat:"vuln",kev:1,wild:1,
+ title:"Fortinet FortiAnalyzer/FortiManager auth bug CVE-2026-147577 added to KEV",
+ src:"CISA",
+ url:"https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
  tch:["T1190", "T1078", "T1059"],
- sum:"Reported auth-bypass RCE (CVSS 9.1) in FortiClient EMS with active exploitation; Fortinet shipped a hotfix for EMS 7.4.5/7.4.6. Recency versus this window is unconfirmed — validate exposure before acting.",
- act:["Fortinet FortiClient EMS deployments"],
- ctl:["M1051 Update Software \u2014 apply the EMS 7.4.5/7.4.6 hotfix", "M1016 Vulnerability Scanning \u2014 locate internet-exposed EMS", "M1030 Network Segmentation \u2014 isolate EMS management"]},
+ sum:"Improper-authentication vulnerability in FortiAnalyzer/FortiManager added to CISA KEV Dec 10 on active-exploitation evidence. Update affected releases promptly.",
+ act:["Fortinet FortiAnalyzer deployments", "Fortinet FortiManager deployments"],
+ ctl:["M1051 Update Software \u2014 update affected FortiAnalyzer/FortiManager releases", "M1032 Multi-factor Authentication \u2014 enforce for management access", "M1035 Limit Access to Resource Over Network \u2014 restrict management interface exposure"]},
 {
- id:"n06",d:"2026-12-12",sev:"med",cat:"trend",kev:0,wild:1,
- title:"Defenders flag password-protected '.q7x' webshells evading ASP.NET hunts",
- src:"Huntress",
- url:"https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
- tch:["T1505.003", "T1036", "T1562"],
- sum:"NemesIIS operators now drop webshells using a custom '.q7x' extension registered in web.config to dodge .aspx-only searches. Broaden webshell hunts to non-standard extensions.",
- act:["IIS/ASP.NET defenders", "SOC and incident-response teams"],
- ctl:["M1047 Audit \u2014 search non-standard extensions in webshell hunts", "M1042 Disable or Remove Feature or Program \u2014 strip rogue script-map handlers", "M1031 Network Intrusion Prevention \u2014 monitor webshell callback traffic"]},
+ id:"n07",d:"2026-12-13",sev:"high",cat:"breach",kev:0,wild:1,
+ title:"GitHub confirms customer data stolen in May TeamPCP supply-chain attack",
+ src:"SecurityWeek",
+ url:"https://www.securityweek.com/github-confirms-customer-data-stolen-in-may-cyberattack/",
+ tch:["T1195", "T1213.003", "T1567", "T1119"],
+ sum:"Final review of the TeamPCP attack (via a malicious Nx Console VS Code update) shows ~4,300 internal repos copied (about 500 more than first reported), exposing limited enterprise-customer data (names, business contacts, account config/support records). No customer-hosted repos, code, or secrets affected.",
+ act:["GitHub enterprise customers", "Nx Console VS Code extension users"],
+ ctl:["M1033 Limit Software Installation \u2014 vet IDE extensions before install", "M1045 Code Signing \u2014 verify extension/package signatures", "M1019 Threat Intelligence Program \u2014 monitor for exposed account data"]},
+{
+ id:"n08",d:"2026-12-13",sev:"high",cat:"breach",kev:0,wild:1,
+ title:"AI-assisted attacker steals ~9,000 MFA secrets from Apereo CAS SSO servers",
+ src:"The Hacker News",
+ url:"https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html",
+ tch:["T1190", "T1555", "T1552", "T1567"],
+ sum:"AI-assisted attacker breached Apereo CAS single sign-on servers and exfiltrated ~9,000 MFA secrets (TOTP seeds), with repeat and ongoing activity across institutions running CAS. Rotate MFA seeds for affected deployments.",
+ act:["Apereo CAS single sign-on deployments", "institutions running CAS"],
+ ctl:["M1043 Credential Access Protection \u2014 rotate MFA TOTP seeds for affected CAS deployments", "M1032 Multi-factor Authentication \u2014 re-issue second-factor credentials", "M1051 Update Software \u2014 patch Apereo CAS instances"]},
+{
+ id:"n09",d:"2026-12-13",sev:"med",cat:"vuln",kev:0,wild:1,
+ title:"Cisco Secure Email Gateway command-injection/auth flaw reportedly exploited in the wild",
+ src:"The Hacker News",
+ url:"https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html",
+ tch:["T1190", "T1059", "T1068"],
+ sum:"A command-injection/authentication flaw granting full root access on Cisco Secure Email Gateway is reportedly being exploited in the wild; monitor Cisco's advisory and CISA KEV for confirmation.",
+ act:["Cisco Secure Email Gateway deployments"],
+ ctl:["M1016 Vulnerability Scanning \u2014 watch Cisco advisory and CISA KEV", "M1051 Update Software \u2014 patch once a fixed release is available", "M1035 Limit Access to Resource Over Network \u2014 restrict management exposure"]},
+{
+ id:"n10",d:"2026-12-13",sev:"med",cat:"vuln",kev:0,wild:0,
+ title:"TeamViewer CVSS 10.0 RCE remediation guidance circulating, no confirmed exploitation",
+ src:"The Hacker News",
+ url:"https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+ tch:["T1190", "T1059", "T1219"],
+ sum:"Remediation guidance for a CVSS 10.0 remote code execution issue in TeamViewer is circulating, but no in-the-wild exploitation has been confirmed. Verify your version and apply the guidance.",
+ act:["TeamViewer users and managed-service deployments"],
+ ctl:["M1051 Update Software \u2014 apply remediation guidance for affected versions", "M1016 Vulnerability Scanning \u2014 verify TeamViewer version exposure", "M1035 Limit Access to Resource Over Network \u2014 restrict TeamViewer access scope"]},
 ];
 
 /* === SIGNALS:BEGIN — regenerated by tools/fetch.py, do not hand-edit ===
@@ -907,9 +943,9 @@ function renderBrief(){
   const blTac=(topTac[0]&&TACTIC_BY_ID[topTac[0][0]].n)||"—";
   const blTopT=[topTech.slice(0,3).map(([t])=>`${t}`).join(", ")||"—"];
   const bottomLine=`Down to brass tacks: ${items.length} item(s) in today's scan (${blItems}). ${kevCount} CISA-KEV and ${wildCount} in-the-wild. Activity concentrates most heavily in ${blTac}; the most-mapped techniques are ${blTopT}. Priorities below (patch/rotate/DLP controls) follow that weighting.`;
-  const BRIEF_BL="<p>Microsoft's internet-facing IIS/.NET stack is today's crisis: <strong>two actively-exploited zero-days are driving mass exploitation that is already chaining into ransomware and cryptomining</strong>, with 4 of 6 items tracing to the same attack wave.</p>\n<p><strong>Priorities:</strong></p>\n<ol>\n<li>Patch and restart IIS, then rotate ASP.NET machineKey values (n01, n03) — same window.</li>\n<li>Apply the Dec 10 out-of-band CVE-2026-105519 update and check IIS exposure (n03).</li>\n<li>Ship the Dec 8 Azure/Exchange fixes and review internet exposure (n02).</li>\n</ol>";   // authored bottom-line-up-front, injected daily by tools/briefify.py
-  const BRIEF_DATE="2026-12-12";    // as-at date, refreshed daily by tools/briefify.py
-  const BRIEF_HTML="<p>News scan: 2026-12-12 05:00 AEDT</p>\n<h3>1. IIS/.NET under mass attack</h3>\n<p>NemesIIS (CVE-2026-142748, n01) is a CVSS 9.8 pre-auth RCE against default ASP.NET/.NET Framework servers, exploited since Dec 9. The most load-bearing defence is patching plus rotating machineKey values (M1043), because stolen keys let attackers forge ViewState and survive patching (M1051). Huntress is already seeing password-protected webshells using a custom .q7x extension to dodge .aspx-only hunts (n06) — broaden webshell searches (M1047). Bitdefender shows the same access chained to Cobalt Strike, Mallox ransomware and cryptomining within a day (n04), with lateral movement into internal SQL Server (M1030). A second IIS zero-day, CVE-2026-105519 (n03), was patched out-of-band Dec 10 and is KEV-listed and actively exploited.</p>\n<h3>2. Patch Tuesday and other zero-days</h3>\n<p>December Patch Tuesday's two exploited zero-days — Azure API Management EoP and Exchange spoofing (n02) — let a malicious email run script when opened in Outlook on the web, reading and sending mail as the victim. Apply the Dec 8 updates and review Exchange exposure (M1051, M1035). Separately, a reported FortiClient EMS auth-bypass RCE (n05) has a vendor hotfix; its recency is unverified, so validate exposure before assuming coverage (M1016).</p>\n<h3>3. Priority order (how to read the controls table below)</h3>\n<ol>\n<li>M1051 Update Software — patch IIS/.NET now, then restart (n01, n02, n03, n05).</li>\n<li>M1043 Credential Access Protection — rotate machineKey values on affected servers (n01).</li>\n<li>M1047 Audit — hunt webshells including non-standard extensions and Cobalt Strike (n04, n06).</li>\n<li>M1030 Network Segmentation — contain IIS-to-internal-SQL lateral movement (n04).</li>\n<li>M1035 Limit Access to Resource Over Network — review Exchange and Azure internet exposure (n02).</li>\n</ol>";   // narrative prose, injected daily by tools/briefify.py
+  const BRIEF_BL="<p>Microsoft's internet-facing stack remains the week's dominant crisis: <strong>two actively-exploited IIS/.NET zero-days are compounded by a still-unpatched Exchange OWA vulnerability</strong>, while supply-chain and SSO breaches keep credential-theft in the foreground.</p>\n<p><strong>Priorities:</strong></p>\n<ol>\n<li>Patch and restart IIS, then rotate machine keys (n01, n02) — immediate, keys outlast the patch.</li>\n<li>Apply the Exchange Emergency Mitigation Service workaround for OWA (n03) — no permanent fix yet.</li>\n<li>Rotate MFA seeds and verify VS Code extension supply chain (n08, n07) — this week.</li>\n</ol>";   // authored bottom-line-up-front, injected daily by tools/briefify.py
+  const BRIEF_DATE="2026-12-13";    // as-at date, refreshed daily by tools/briefify.py
+  const BRIEF_HTML="<p>News scan: 2026-12-13 05:00 AEDT</p>\n<h3>1. IIS/.NET and Exchange under sustained fire</h3>\n<p>NemesIIS (CVE-2026-142748, n01) is a CVSS 9.8 pre-auth RCE against classic ASP.NET on IIS, exploited within a day and now hitting 1,500+ servers; stolen machine keys survive patching, so rotate them (M1043) alongside the Dec 8 update and an IIS restart (M1051). A second emergency IIS update, CVE-2026-105519 (n02), patches a path-equivalence RCE released out-of-band Dec 10 and KEV-listed. Exchange rounds out the wave: CVE-2026-145693 (n03) lets a crafted email viewed in OWA run script in the victim's session, with no permanent patch yet — apply the Emergency Mitigation Service and restrict OWA exposure (M1035, M1017).</p>\n<h3>2. KEV additions: dev-tooling and network gear</h3>\n<p>CISA's KEV added several entries this week, led by a Vite dev-server RCE (CVE-2026-140097, n04) affecting Vite 4.0.0+ — update and keep dev servers off untrusted networks (M1051, M1035). Network appliances are also under pressure: Palo Alto PAN-OS SAML (CVE-2026-0342, n05) with forged-assertion risk, and Fortinet FortiAnalyzer/FortiManager (CVE-2026-147577, n06) with improper authentication — patch both and harden management/SAML exposure (M1051, M1032, M1047).</p>\n<h3>3. Breaches and unverified threats</h3>\n<p>GitHub's final review of the May TeamPCP attack confirms ~4,300 internal repos were copied via a malicious Nx Console VS Code update (n07), exposing limited enterprise-customer metadata — vet extensions and verify signatures (M1033, M1045). A separate AI-assisted breach of Apereo CAS SSO exfiltrated ~9,000 MFA secrets (n08), so rotate TOTP seeds (M1043, M1032). Two items remain unverified: a Cisco Secure Email Gateway command-injection/auth flaw giving root (n09) and a TeamViewer CVSS 10.0 RCE (n10) — monitor advisories and validate exposure before acting (M1016, M1051).</p>\n<h3>4. Priority order (how to read the controls)</h3>\n<ol>\n<li>M1051 Update Software — patch IIS/.NET (Dec 8 + Dec 10 out-of-band), then Vite/PAN-OS/Fortinet (n01, n02, n04, n05, n06).</li>\n<li>M1043 Credential Access Protection — rotate IIS machine keys and Apereo CAS MFA seeds (n01, n08).</li>\n<li>M1035 Limit Access to Resource Over Network — restrict OWA, dev-server, and management-interface exposure (n03, n04, n06, n09).</li>\n<li>M1032 Multi-factor Authentication — harden SAML and re-issue second factors (n05, n06, n08).</li>\n<li>M1045 Code Signing — verify IDE-extension and package signatures (n07).</li>\n</ol>";   // narrative prose, injected daily by tools/briefify.py
   document.getElementById("briefBody").innerHTML=`
   <div class="dsec" style="border:1px solid var(--line2);border-left:3px solid var(--acc);padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,rgba(34,211,238,.05),transparent)">
     <h4 style="margin:0 0 6px;letter-spacing:.04em">Bottom line</h4>
