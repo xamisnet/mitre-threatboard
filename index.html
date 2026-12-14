@@ -487,7 +487,7 @@ const TECH_DESC={
 
 const ITEMS=[
 {
- id:"n01",d:"2026-12-14",sev:"crit",cat:"vuln",kev:1,wild:1,
+ id:"n01",d:"2026-12-15",sev:"crit",cat:"vuln",kev:1,wild:1,
  title:"NemesIIS (CVE-2026-142748): unauthenticated RCE in ASP.NET/IIS under mass exploitation",
  src:"CISA",
  url:"https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
@@ -496,7 +496,7 @@ const ITEMS=[
  act:["Windows IIS servers running ASP.NET/.NET Framework"],
  ctl:["M1051 Update Software \u2014 apply the Dec 8 .NET Framework and Dec 10 out-of-band Windows updates", "M1043 Credential Access Protection \u2014 rotate machine keys after patching", "M1047 Audit \u2014 check for compromise before and after patching"]},
 {
- id:"n02",d:"2026-12-14",sev:"crit",cat:"vuln",kev:1,wild:1,
+ id:"n02",d:"2026-12-15",sev:"crit",cat:"vuln",kev:1,wild:1,
  title:"CVE-2026-105519: IIS path-equivalence authentication bypass (Critical, KEV, exploited)",
  src:"Tenable",
  url:"https://www.tenable.com/blog/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched",
@@ -505,7 +505,7 @@ const ITEMS=[
  act:["Windows IIS deployments using ASP.NET Forms authentication"],
  ctl:["M1051 Update Software \u2014 apply the out-of-band cumulative Windows update", "M1031 Network Intrusion Prevention \u2014 block IIS authentication-bypass attempts", "M1047 Audit \u2014 verify IIS is patched and restart"]},
 {
- id:"n03",d:"2026-12-14",sev:"high",cat:"vuln",kev:1,wild:1,
+ id:"n03",d:"2026-12-15",sev:"high",cat:"vuln",kev:1,wild:1,
  title:"Vite dev-server RCE CVE-2026-140097 (CISA KEV) exploited to drop Havoc Demon C2",
  src:"Sophos",
  url:"https://www.sophos.com/en-us/vulnerability-advisories/cve-2026-140097",
@@ -514,7 +514,7 @@ const ITEMS=[
  act:["Vite 4.0.0+ with exposed dev servers", "vite-plus consumers"],
  ctl:["M1051 Update Software \u2014 upgrade Vite to a patched release", "M1035 Limit Access to Resource Over Network \u2014 keep dev servers off untrusted networks", "M1047 Audit \u2014 treat prior exposure as compromise and hunt backdoors"]},
 {
- id:"n04",d:"2026-12-14",sev:"high",cat:"patch",kev:1,wild:1,
+ id:"n04",d:"2026-12-15",sev:"high",cat:"patch",kev:1,wild:1,
  title:"Three Dec 10 CISA KEV additions: FortiAnalyzer/FortiManager, PAN-OS, TeamCity",
  src:"CISA",
  url:"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
@@ -523,7 +523,7 @@ const ITEMS=[
  act:["Fortinet FortiAnalyzer/FortiManager", "Palo Alto PAN-OS", "JetBrains TeamCity"],
  ctl:["M1051 Update Software \u2014 patch per vendor advisories", "M1032 Multi-factor Authentication \u2014 harden management access", "M1035 Limit Access to Resource Over Network \u2014 restrict management interface exposure"]},
 {
- id:"n05",d:"2026-12-14",sev:"high",cat:"breach",kev:0,wild:1,
+ id:"n05",d:"2026-12-15",sev:"high",cat:"breach",kev:0,wild:1,
  title:"Czech Interior Ministry shuts network after 'very serious and powerful' cyberattack",
  src:"BleepingComputer",
  url:"https://www.bleepingcomputer.com/news/security/czech-government-shuts-down-it-systems-to-contain-cyberattack/",
@@ -532,7 +532,7 @@ const ITEMS=[
  act:["Czech Interior Ministry", "Czech citizens using e-government services"],
  ctl:["M1030 Network Segmentation \u2014 isolate government systems during containment", "M1053 Data Backup \u2014 ensure recovery of citizen records", "M1047 Audit \u2014 investigate the intrusion vector"]},
 {
- id:"n06",d:"2026-12-14",sev:"med",cat:"breach",kev:0,wild:1,
+ id:"n06",d:"2026-12-15",sev:"med",cat:"breach",kev:0,wild:1,
  title:"Ryanair data breach via payment provider APEXX affects ~500,000 passengers",
  src:"BleepingComputer",
  url:"https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/",
@@ -541,7 +541,7 @@ const ITEMS=[
  act:["Ryanair passengers", "APEXX payment provider"],
  ctl:["M1019 Threat Intelligence Program \u2014 assess third-party/vendor risk", "M1041 Encrypt Sensitive Information \u2014 protect passenger PII", "M1047 Audit \u2014 review vendor data-sharing agreements"]},
 {
- id:"n07",d:"2026-12-14",sev:"med",cat:"breach",kev:0,wild:1,
+ id:"n07",d:"2026-12-15",sev:"med",cat:"breach",kev:0,wild:1,
  title:"EVE Online breach lets attackers link in-game characters to real identities",
  src:"BleepingComputer",
  url:"https://www.bleepingcomputer.com/news/security/eve-online-data-breach-exposes-players-real-world-identities/",
@@ -550,7 +550,7 @@ const ITEMS=[
  act:["EVE Online players", "Fenris Creations"],
  ctl:["M1041 Encrypt Sensitive Information \u2014 protect player PII", "M1047 Audit \u2014 investigate breach scope and exposure", "M1032 Multi-factor Authentication \u2014 secure player accounts"]},
 {
- id:"n08",d:"2026-12-14",sev:"med",cat:"trend",kev:0,wild:0,
+ id:"n08",d:"2026-12-15",sev:"med",cat:"trend",kev:0,wild:0,
  title:"New TurnTag ICS malware reported changing settings at water utilities",
  src:"BleepingComputer",
  url:"https://www.bleepingcomputer.com/news/security/new-turntag-ics-malware-changed-settings-in-attacks-on-water-utilities/",
@@ -926,8 +926,8 @@ function renderBrief(){
   const blTopT=[topTech.slice(0,3).map(([t])=>`${t}`).join(", ")||"—"];
   const bottomLine=`Down to brass tacks: ${items.length} item(s) in today's scan (${blItems}). ${kevCount} CISA-KEV and ${wildCount} in-the-wild. Activity concentrates most heavily in ${blTac}; the most-mapped techniques are ${blTopT}. Priorities below (patch/rotate/DLP controls) follow that weighting.`;
   const BRIEF_BL="<p>Microsoft's IIS/.NET stack again leads the day, with the NemesIIS and path-equivalence flaws past CISA's Dec 13 patch deadline and flanked by a wave of Dec 10 KEV additions. <strong>4 of 8 items are KEV-listed actively-exploited vulnerabilities</strong>, while the breach load shifts to third-party and identity exposure.</p>\n<p><strong>Priorities:</strong></p>\n<ol>\n<li>Apply the Dec 8 .NET Framework + Dec 10 out-of-band IIS/Windows updates and rotate machine keys (n01, n02) — deadline passed, immediate.</li>\n<li>Upgrade Vite and patch Fortinet/PAN-OS/TeamCity (n03, n04) — confirmed active exploitation.</li>\n<li>Reassess third-party and PII exposure after the Ryanair and EVE Online breaches (n06, n07).</li>\n</ol>";   // authored bottom-line-up-front, injected daily by tools/briefify.py
-  const BRIEF_DATE="2026-12-14";    // as-at date, refreshed daily by tools/briefify.py
-  const BRIEF_HTML="<p>News scan: 2026-12-14 05:00 AEDT</p>\n<h3>1. IIS/.NET under mass exploitation</h3>\n<p>NemesIIS (CVE-2026-142748, n01) is a CVSS 9.8 unauthenticated RCE in ASP.NET/.NET Framework on IIS, exploited within hours and bleeding machine keys that outlive the patch — rotate them (M1043) alongside the Dec 8 and Dec 10 out-of-band updates (M1051). Its companion, CVE-2026-105519 (n02), is a Critical, KEV-listed authentication bypass on ASP.NET Forms apps where the iis2bleed fix (CVE-2026-145705) ships in the same package; apply the OOB cumulative update and confirm patching (M1047).</p>\n<h3>2. KEV wave: dev-tooling and network gear</h3>\n<p>Vite's dev-server RCE (CVE-2026-140097, n03) is now KEV-listed, with attackers dropping Havoc Demon C2 on exposed dev servers — upgrade and get dev servers off untrusted networks (M1051, M1035). The Dec 10 KEV additions (n04) round out the picture with Fortinet FortiAnalyzer/FortiManager, Palo Alto PAN-OS and JetBrains TeamCity authentication/verification flaws — patch per vendor and harden management access (M1051, M1032, M1035).</p>\n<h3>3. Breaches and a government shutdown</h3>\n<p>The Czech Interior Ministry (n05) took a \"very serious and powerful\" cyberattack that forced a full network shutdown, suspending e-government and identity services — containment and recovery discipline matter here (M1030, M1053). The breach load shifts to third-party and identity exposure: Ryanair via payment provider APEXX hit ~500,000 passengers (n06) and EVE Online's Fenris Creations let attackers link in-game characters to real identities (n07) — both underscore vendor risk and PII protection (M1019, M1041). TurnTag ICS malware (n08) is the watch item — reported setting changes at water utilities, attribution and patching unclear — so monitor OT exposure (M0801, M0810).</p>\n<h3>4. Priority order (how to read the controls)</h3>\n<ol>\n<li>M1051 Update Software — apply the IIS/.NET Dec 8 + Dec 10 out-of-band updates, then Vite and the KEV batch (n01, n02, n03, n04).</li>\n<li>M1043 Credential Access Protection — rotate IIS machine keys after patching (n01).</li>\n<li>M1035 Limit Access to Resource Over Network — keep dev servers and management interfaces off untrusted networks (n03, n04).</li>\n<li>M1030 Network Segmentation — isolate and contain government and OT environments (n05, n08).</li>\n<li>M1041 Encrypt Sensitive Information — protect passenger and player PII (n06, n07).</li>\n</ol>";   // narrative prose, injected daily by tools/briefify.py
+  const BRIEF_DATE="2026-12-15";    // as-at date, refreshed daily by tools/briefify.py
+  const BRIEF_HTML="<p>News scan: 2026-12-15 05:00 AEDT</p>\n<h3>1. IIS/.NET under mass exploitation</h3>\n<p>NemesIIS (CVE-2026-142748, n01) is a CVSS 9.8 unauthenticated RCE in ASP.NET/.NET Framework on IIS, exploited within hours and bleeding machine keys that outlive the patch — rotate them (M1043) alongside the Dec 8 and Dec 10 out-of-band updates (M1051). Its companion, CVE-2026-105519 (n02), is a Critical, KEV-listed authentication bypass on ASP.NET Forms apps where the iis2bleed fix (CVE-2026-145705) ships in the same package; apply the OOB cumulative update and confirm patching (M1047).</p>\n<h3>2. KEV wave: dev-tooling and network gear</h3>\n<p>Vite's dev-server RCE (CVE-2026-140097, n03) is now KEV-listed, with attackers dropping Havoc Demon C2 on exposed dev servers — upgrade and get dev servers off untrusted networks (M1051, M1035). The Dec 10 KEV additions (n04) round out the picture with Fortinet FortiAnalyzer/FortiManager, Palo Alto PAN-OS and JetBrains TeamCity authentication/verification flaws — patch per vendor and harden management access (M1051, M1032, M1035).</p>\n<h3>3. Breaches and a government shutdown</h3>\n<p>The Czech Interior Ministry (n05) took a \"very serious and powerful\" cyberattack that forced a full network shutdown, suspending e-government and identity services — containment and recovery discipline matter here (M1030, M1053). The breach load shifts to third-party and identity exposure: Ryanair via payment provider APEXX hit ~500,000 passengers (n06) and EVE Online's Fenris Creations let attackers link in-game characters to real identities (n07) — both underscore vendor risk and PII protection (M1019, M1041). TurnTag ICS malware (n08) is the watch item — reported setting changes at water utilities, attribution and patching unclear — so monitor OT exposure (M0801, M0810).</p>\n<h3>4. Priority order (how to read the controls)</h3>\n<ol>\n<li>M1051 Update Software — apply the IIS/.NET Dec 8 + Dec 10 out-of-band updates, then Vite and the KEV batch (n01, n02, n03, n04).</li>\n<li>M1043 Credential Access Protection — rotate IIS machine keys after patching (n01).</li>\n<li>M1035 Limit Access to Resource Over Network — keep dev servers and management interfaces off untrusted networks (n03, n04).</li>\n<li>M1030 Network Segmentation — isolate and contain government and OT environments (n05, n08).</li>\n<li>M1041 Encrypt Sensitive Information — protect passenger and player PII (n06, n07).</li>\n</ol>";   // narrative prose, injected daily by tools/briefify.py
   document.getElementById("briefBody").innerHTML=`
   <div class="dsec" style="border:1px solid var(--line2);border-left:3px solid var(--acc);padding:12px 14px;margin-bottom:14px;background:linear-gradient(180deg,rgba(34,211,238,.05),transparent)">
     <h4 style="margin:0 0 6px;letter-spacing:.04em">Bottom line</h4>
