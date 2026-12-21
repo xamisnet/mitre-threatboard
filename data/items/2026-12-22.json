@@ -25,7 +25,7 @@
     "src": "The Hacker News",
     "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
     "tch": ["T1195", "T1059", "T1552.001", "T1567"],
-    "sum": "Never-merged PRs tweaked build/install commands so each project's own CI ran attacker code; the Gemini CLI GEMINI_API_KEY was captured as a public artifact. A second wave is active.",
+    "sum": "Never-merged PRs tweaked build/install commands so each project's own CI ran attacker code; the Gemini CLI GEMINI_API_KEY was captured as a public artifact.",
     "act": ["Gemini CLI", "Genesis", "tRPC", "Supabase", "Strapi"],
     "ctl": ["M1026 Privileged Account Management — rotate CI/preview secrets now", "M1047 Audit — gate fork-PR merges before CI runs", "M1045 Code Signing — verify build provenance and artifact trust"]
   },
